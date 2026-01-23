@@ -1,12 +1,5 @@
 import { computed } from '@angular/core';
-import {
-  patchState,
-  signalStore,
-  withComputed,
-  withMethods,
-  withState,
-  type,
-} from '@ngrx/signals';
+import { patchState, signalStore, type, withComputed, withMethods, withState } from '@ngrx/signals';
 import { addEntity, removeEntity, updateEntity, withEntities } from '@ngrx/signals/entities';
 
 export interface User {
@@ -35,8 +28,7 @@ export const UserStore = signalStore(
       const filterValue = filter().toLowerCase();
       if (!filterValue) return entities();
       return entities().filter(
-        (user) =>
-          user.name.toLowerCase().includes(filterValue) || user.email.toLowerCase().includes(filterValue),
+        (user) => user.name.toLowerCase().includes(filterValue) || user.email.toLowerCase().includes(filterValue)
       );
     }),
     usersCount: computed(() => entities().length),
@@ -62,8 +54,10 @@ export const UserStore = signalStore(
       // Simulate async operation
       setTimeout(() => {
         patchState(store, { isLoading: false });
-        users.forEach((user) => patchState(store, addEntity(user)));
+        for (const user of users) {
+          patchState(store, addEntity(user));
+        }
       }, 1000);
     },
-  })),
+  }))
 );

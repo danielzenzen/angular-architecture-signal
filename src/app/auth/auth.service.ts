@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { OAuthService, OAuthEvent } from 'angular-oauth2-oidc';
+import { type OAuthEvent, OAuthService } from 'angular-oauth2-oidc';
 import { filter } from 'rxjs/operators';
 import { authConfig } from './auth.config';
 
@@ -20,11 +20,9 @@ export class AuthService {
     this.oauthService.loadDiscoveryDocumentAndTryLogin();
 
     // Subscribe to token events
-    this.oauthService.events
-      .pipe(filter((e: OAuthEvent) => e.type === 'token_received'))
-      .subscribe(() => {
-        this.oauthService.loadUserProfile();
-      });
+    this.oauthService.events.pipe(filter((e: OAuthEvent) => e.type === 'token_received')).subscribe(() => {
+      this.oauthService.loadUserProfile();
+    });
   }
 
   login() {

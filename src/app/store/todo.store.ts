@@ -47,5 +47,5 @@ export const TodoStore = signalStore(
     setLoading(isLoading: boolean) {
       patchState(store, { isLoading });
     },
-  })),
+  }))
 );
