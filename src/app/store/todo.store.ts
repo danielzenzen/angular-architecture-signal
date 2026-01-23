@@ -1,5 +1,5 @@
-import { computed, signal } from '@angular/core';
-import { signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
+import { computed } from '@angular/core';
+import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 
 export interface Todo {
   id: number;
@@ -32,18 +32,20 @@ export const TodoStore = signalStore(
         title,
         completed: false,
       };
-      store.todos.update((todos) => [...todos, newTodo]);
+      patchState(store, (state) => ({ todos: [...state.todos, newTodo] }));
     },
     toggleTodo(id: number) {
-      store.todos.update((todos) =>
-        todos.map((todo) => (todo.id === id ? { ...todo, completed: !todo.completed } : todo)),
-      );
+      patchState(store, (state) => ({
+        todos: state.todos.map((todo) => (todo.id === id ? { ...todo, completed: !todo.completed } : todo)),
+      }));
     },
     removeTodo(id: number) {
-      store.todos.update((todos) => todos.filter((todo) => todo.id !== id));
+      patchState(store, (state) => ({
+        todos: state.todos.filter((todo) => todo.id !== id),
+      }));
     },
     setLoading(isLoading: boolean) {
-      store.isLoading.set(isLoading);
+      patchState(store, { isLoading });
     },
   })),
 );
