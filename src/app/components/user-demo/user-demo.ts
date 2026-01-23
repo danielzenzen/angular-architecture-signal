@@ -1,7 +1,7 @@
-import { Component, inject, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { UserStore, type User } from '../../store/user.store';
+import { type User, UserStore } from '../../store/user.store';
 
 @Component({
   selector: 'app-user-demo',
