@@ -1,0 +1,68 @@
+<div class="bg-white rounded-lg shadow-lg p-6">
+  <h3 class="text-xl font-semibold text-gray-800 mb-4">Todo Demo - NGRX Signal Store</h3>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="text-center p-3 bg-blue-50 rounded">
+      <div class="text-2xl font-bold text-blue-600">{{ todoStore.todosCount() }}</div>
+      <div class="text-sm text-gray-600">Total</div>
+    </div>
+    <div class="text-center p-3 bg-green-50 rounded">
+      <div class="text-2xl font-bold text-green-600">{{ todoStore.completedCount() }}</div>
+      <div class="text-sm text-gray-600">Completed</div>
+    </div>
+    <div class="text-center p-3 bg-yellow-50 rounded">
+      <div class="text-2xl font-bold text-yellow-600">{{ todoStore.pendingCount() }}</div>
+      <div class="text-sm text-gray-600">Pending</div>
+    </div>
+  </div>
+
+  <!-- Add Todo Form -->
+  <div class="mb-6">
+    <div class="flex gap-2">
+      <input
+        type="text"
+        [(ngModel)]="newTodoTitle"
+        (keyup.enter)="addTodo()"
+        placeholder="Enter a new todo..."
+        class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <button
+        (click)="addTodo()"
+        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        Add
+      </button>
+    </div>
+  </div>
+
+  <!-- Todo List -->
+  <div class="space-y-2">
+    @if (todoStore.todos().length === 0) {
+      <p class="text-gray-500 text-center py-8">No todos yet. Add one above!</p>
+    }
+    @for (todo of todoStore.todos(); track todo.id) {
+      <div class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+        <input
+          type="checkbox"
+          [checked]="todo.completed"
+          (change)="toggleTodo(todo.id)"
+          class="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+        />
+        <span
+          [class.line-through]="todo.completed"
+          [class.text-gray-400]="todo.completed"
+          class="flex-1"
+        >
+          {{ todo.title }}
+        </span>
+        <button
+          (click)="removeTodo(todo.id)"
+          class="px-3 py-1 text-sm text-red-600 hover:bg-red-50 rounded"
+        >
+          Delete
+        </button>
+      </div>
+    }
+  </div>
+</div>
