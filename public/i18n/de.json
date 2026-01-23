@@ -1,0 +1,41 @@
+{
+  "app": {
+    "title": "Angular Architektur mit Signal Store",
+    "subtitle": "Fortgeschrittene Angular-Anwendung mit modernen Best Practices"
+  },
+  "features": {
+    "title": "Funktionen",
+    "angular": {
+      "title": "Angular 21.1.1",
+      "description": "Neueste Angular-Version mit eigenständigen Komponenten"
+    },
+    "tailwind": {
+      "title": "Tailwind CSS",
+      "description": "Utility-First CSS-Framework für Styling"
+    },
+    "biome": {
+      "title": "Biome.js",
+      "description": "Schnelles Linting und Formatierung"
+    },
+    "ngrx": {
+      "title": "NGRX Signal Store",
+      "description": "Moderne State-Management-Lösung"
+    },
+    "entity": {
+      "title": "Entity Adapter",
+      "description": "Effizientes Entity State Management"
+    },
+    "i18n": {
+      "title": "i18n-Unterstützung",
+      "description": "Mehrsprachige Anwendung"
+    },
+    "oidc": {
+      "title": "OIDC Auth",
+      "description": "Sichere Authentifizierungsintegration"
+    }
+  },
+  "getting_started": {
+    "title": "Erste Schritte",
+    "description": "Diese Anwendung demonstriert fortgeschrittene Angular-Architekturmuster. Erkunden Sie die oben genannten Funktionen, um zu sehen, wie sie zusammenarbeiten."
+  }
+}

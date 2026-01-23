@@ -1,60 +1,98 @@
 <div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
   <div class="max-w-7xl mx-auto">
+    <!-- Language Switcher -->
+    <div class="flex justify-end mb-6">
+      <div class="inline-flex rounded-md shadow-sm" role="group">
+        <button
+          type="button"
+          (click)="switchLanguage('en')"
+          [class.bg-blue-600]="currentLang() === 'en'"
+          [class.text-white]="currentLang() === 'en'"
+          [class.bg-white]="currentLang() !== 'en'"
+          [class.text-gray-900]="currentLang() !== 'en'"
+          class="px-4 py-2 text-sm font-medium border border-gray-200 rounded-l-lg hover:bg-gray-100 focus:z-10 focus:ring-2 focus:ring-blue-700"
+        >
+          English
+        </button>
+        <button
+          type="button"
+          (click)="switchLanguage('de')"
+          [class.bg-blue-600]="currentLang() === 'de'"
+          [class.text-white]="currentLang() === 'de'"
+          [class.bg-white]="currentLang() !== 'de'"
+          [class.text-gray-900]="currentLang() !== 'de'"
+          class="px-4 py-2 text-sm font-medium border-t border-b border-gray-200 hover:bg-gray-100 focus:z-10 focus:ring-2 focus:ring-blue-700"
+        >
+          Deutsch
+        </button>
+        <button
+          type="button"
+          (click)="switchLanguage('es')"
+          [class.bg-blue-600]="currentLang() === 'es'"
+          [class.text-white]="currentLang() === 'es'"
+          [class.bg-white]="currentLang() !== 'es'"
+          [class.text-gray-900]="currentLang() !== 'es'"
+          class="px-4 py-2 text-sm font-medium border border-gray-200 rounded-r-lg hover:bg-gray-100 focus:z-10 focus:ring-2 focus:ring-blue-700"
+        >
+          Español
+        </button>
+      </div>
+    </div>
+
     <div class="text-center mb-12">
       <h1 class="text-4xl font-bold text-gray-900 mb-4">
-        Angular Architecture with Signal Store
+        {{ 'app.title' | translate }}
       </h1>
       <p class="text-xl text-gray-600">
-        Advanced Angular application with modern best practices
+        {{ 'app.subtitle' | translate }}
       </p>
     </div>
 
     <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
-      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Features</h2>
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">{{ 'features.title' | translate }}</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="p-4 border border-gray-200 rounded-lg">
           <div class="text-3xl mb-2">✅</div>
-          <h3 class="font-semibold text-gray-800 mb-2">Angular 21.1.1</h3>
-          <p class="text-gray-600 text-sm">Latest Angular version with standalone components</p>
+          <h3 class="font-semibold text-gray-800 mb-2">{{ 'features.angular.title' | translate }}</h3>
+          <p class="text-gray-600 text-sm">{{ 'features.angular.description' | translate }}</p>
         </div>
         <div class="p-4 border border-gray-200 rounded-lg">
           <div class="text-3xl mb-2">🎨</div>
-          <h3 class="font-semibold text-gray-800 mb-2">Tailwind CSS</h3>
-          <p class="text-gray-600 text-sm">Utility-first CSS framework for styling</p>
+          <h3 class="font-semibold text-gray-800 mb-2">{{ 'features.tailwind.title' | translate }}</h3>
+          <p class="text-gray-600 text-sm">{{ 'features.tailwind.description' | translate }}</p>
         </div>
         <div class="p-4 border border-gray-200 rounded-lg">
           <div class="text-3xl mb-2">🔧</div>
-          <h3 class="font-semibold text-gray-800 mb-2">Biome.js</h3>
-          <p class="text-gray-600 text-sm">Fast linting and formatting</p>
+          <h3 class="font-semibold text-gray-800 mb-2">{{ 'features.biome.title' | translate }}</h3>
+          <p class="text-gray-600 text-sm">{{ 'features.biome.description' | translate }}</p>
         </div>
         <div class="p-4 border border-gray-200 rounded-lg">
           <div class="text-3xl mb-2">📦</div>
-          <h3 class="font-semibold text-gray-800 mb-2">NGRX Signal Store</h3>
-          <p class="text-gray-600 text-sm">Modern state management solution</p>
+          <h3 class="font-semibold text-gray-800 mb-2">{{ 'features.ngrx.title' | translate }}</h3>
+          <p class="text-gray-600 text-sm">{{ 'features.ngrx.description' | translate }}</p>
         </div>
         <div class="p-4 border border-gray-200 rounded-lg">
           <div class="text-3xl mb-2">🗄️</div>
-          <h3 class="font-semibold text-gray-800 mb-2">Entity Adapter</h3>
-          <p class="text-gray-600 text-sm">Efficient entity state management</p>
+          <h3 class="font-semibold text-gray-800 mb-2">{{ 'features.entity.title' | translate }}</h3>
+          <p class="text-gray-600 text-sm">{{ 'features.entity.description' | translate }}</p>
         </div>
         <div class="p-4 border border-gray-200 rounded-lg">
           <div class="text-3xl mb-2">🌐</div>
-          <h3 class="font-semibold text-gray-800 mb-2">i18n Support</h3>
-          <p class="text-gray-600 text-sm">Multi-language application</p>
+          <h3 class="font-semibold text-gray-800 mb-2">{{ 'features.i18n.title' | translate }}</h3>
+          <p class="text-gray-600 text-sm">{{ 'features.i18n.description' | translate }}</p>
         </div>
         <div class="p-4 border border-gray-200 rounded-lg">
           <div class="text-3xl mb-2">🔐</div>
-          <h3 class="font-semibold text-gray-800 mb-2">OIDC Auth</h3>
-          <p class="text-gray-600 text-sm">Secure authentication integration</p>
+          <h3 class="font-semibold text-gray-800 mb-2">{{ 'features.oidc.title' | translate }}</h3>
+          <p class="text-gray-600 text-sm">{{ 'features.oidc.description' | translate }}</p>
         </div>
       </div>
     </div>
 
     <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-      <h3 class="text-lg font-semibold text-blue-900 mb-2">Getting Started</h3>
+      <h3 class="text-lg font-semibold text-blue-900 mb-2">{{ 'getting_started.title' | translate }}</h3>
       <p class="text-blue-800">
-        This application demonstrates advanced Angular architecture patterns.
-        Explore the features above to see how they integrate together.
+        {{ 'getting_started.description' | translate }}
       </p>
     </div>
   </div>
